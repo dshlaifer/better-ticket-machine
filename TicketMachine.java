@@ -47,24 +47,45 @@ public class TicketMachine
     /**
      * Receive an amount of money from a customer.
      * Check that the amount is sensible.
+     * this is question 49
      */
     public void insertMoney(int amount)
     {
-        if(amount > 0) {
-            balance = balance + amount;
+        if(amount >= 0) {
+            total += amount;
         }
         else {
             System.out.println("Use a positive amount rather than: " + amount);
         }
     }
+    public int emptyMachine()
+    {
+        int amountToReturn = total;
+        total = 0;
+        return amountToReturn;
+    }
+    /**
+     * question 57
+     */
+    public void affordable(int budget)
+    {
+        if (price > budget) {
+            System.out.println("too expensive");
 
+        } else {
+            System.out.println("Just right");
+        }
+        
+    }
     /**
      * Print a ticket if enough money has been inserted, and
      * reduce the current balance by the ticket price. Print
      * an error message if more money is required.
+     * question 63
      */
     public void printTicket()
     {
+        int amountLeftToPay = price - balance;
         if(balance >= price) {
             // Simulate the printing of a ticket.
             System.out.println("##################");
@@ -74,17 +95,14 @@ public class TicketMachine
             System.out.println("##################");
             System.out.println();
 
-            // Update the total collected with the price.
-            total = total + price;
-            // Reduce the balance by the price.
-            balance = balance - price;
+            balance -= price;
         }
         else {
-            System.out.printf("You must insert at least %d more cents.%n",
+            System.out.printf("You still need to pay" + amountLeftToPay + " cents",
                               price - balance);
         }
     }
-
+   
     /**
      * Return the money in the balance.
      * The balance is cleared.
